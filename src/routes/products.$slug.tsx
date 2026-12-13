@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CtaBand } from "@/components/site-shell";
 import { ProductGallery } from "@/components/products/product-gallery";
+import { ProductRangeTable } from "@/components/products/product-range-table";
 import { publicProductQuery } from "@/lib/catalogue-query";
 import { emphasize } from "@/lib/emphasize";
 
@@ -146,6 +147,7 @@ function ProductPage() {
           )}
         </div>
       </section>
+      <ProductRangeTable slug={product.slug} />
       {(product.body.length > 0 || product.sections.length > 0) && (
         <section className="mx-auto site-container px-5 pb-16 lg:px-8">
           <div className="max-w-3xl space-y-6">
