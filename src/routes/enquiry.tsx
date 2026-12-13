@@ -27,7 +27,7 @@ function EnquiryPage() {
           <EnquiryForm />
         </div>
         <p className="mt-5 type-body">
-          For an urgent requirement, call <strong>0129-2229101</strong> or email{" "}
+          For an urgent requirement, call <strong>+91 9811164523</strong> or email{" "}
           <strong>sales@handlair.co.in</strong>.
         </p>
       </section>

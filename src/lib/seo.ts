@@ -60,7 +60,7 @@ export const organizationLd = {
     postalCode: "121002",
     addressCountry: "IN",
   },
-  telephone: "+91-129-2229101",
+  telephone: "+91-9811164523",
   email: "sales@handlair.co.in",
 };
 

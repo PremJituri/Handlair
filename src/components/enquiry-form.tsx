@@ -25,8 +25,8 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
         <CheckCircle2 className="size-9 text-primary" />
         <h2 className="mt-5 type-h3">Enquiry sent</h2>
         <p className="mt-2 type-body">
-          Thank you. Our team will get back to you shortly. For urgent requirements, call
-          0129-2229101.
+          Thank you. Our team will get back to you shortly. For urgent requirements, call +91
+          9811164523.
         </p>
       </div>
     );

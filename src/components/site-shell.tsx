@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Mail, MapPin, Menu, Phone, Smartphone, X } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Menu, Smartphone, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Magnetic, MagneticLabel } from "@/components/core/magnetic";
@@ -152,14 +152,6 @@ export function Footer() {
               <MapPin className="size-4 shrink-0" aria-hidden="true" />
               <span className="min-w-0 break-words">{contact.address}</span>
             </p>
-            <a
-              className="flex max-md:min-h-11 items-center gap-2 hover:text-foreground"
-              href={contact.phoneHref}
-              aria-label={`Call Handlair on landline ${contact.phone}`}
-            >
-              <Phone className="size-4 shrink-0" aria-hidden="true" />
-              {contact.phone}
-            </a>
             {contact.mobiles.map((mobile) => (
               <a
                 key={mobile.href}

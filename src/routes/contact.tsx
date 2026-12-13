@@ -37,7 +37,7 @@ function ContactPage() {
           <ContactItem
             icon={<Phone />}
             label="Phone"
-            value={`${contact.phone}\n${contact.mobiles.map((mobile) => mobile.label).join(" / ")}`}
+            value={contact.mobiles.map((mobile) => mobile.label).join(" / ")}
           />
           <ContactItem
             icon={<Mail />}

@@ -13,19 +13,21 @@ describe("Footer contact details", () => {
     ]);
   });
 
-  it("uses the verified landline and mobile numbers as tel links", () => {
-    expect(contact.phone).toBe("0129-2229101");
-    expect(contact.phoneHref).toBe("tel:01292229101");
+  it("lists the three mobile numbers as tel links and no landline", () => {
+    expect(contact).not.toHaveProperty("phone");
+    expect(contact).not.toHaveProperty("phoneHref");
     expect(contact.mobiles).toEqual([
-      { label: "+91-9811164523", href: "tel:+919811164523" },
-      { label: "9910494523", href: "tel:+919910494523" },
+      { label: "+91 9811164523", href: "tel:+919811164523" },
+      { label: "+91 9910494523", href: "tel:+919910494523" },
+      { label: "+91 7042898441", href: "tel:+917042898441" },
     ]);
   });
 
-  it("lists both verified emails as mailto links", () => {
+  it("lists the three emails as mailto links", () => {
     expect(contact.emails).toEqual([
       { label: "sales@handlair.co.in", href: "mailto:sales@handlair.co.in" },
       { label: "handlairdelhi@gmail.com", href: "mailto:handlairdelhi@gmail.com" },
+      { label: "handlairsales@gmail.com", href: "mailto:handlairsales@gmail.com" },
     ]);
   });
 
