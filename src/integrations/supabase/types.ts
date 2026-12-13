@@ -20,6 +20,7 @@ export type Database = {
           key: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           key: string
@@ -39,6 +40,7 @@ export type Database = {
           password_hash: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -62,6 +64,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -93,6 +96,7 @@ export type Database = {
           message: string
           mobile: string
         }
+        ComputedFields: never
         Insert: {
           city?: string
           company?: string
@@ -125,6 +129,7 @@ export type Database = {
           slot_number: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           product_id: string
           slot_number: number
@@ -153,6 +158,7 @@ export type Database = {
           image_url: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           alt_text?: string
           created_at?: string
@@ -179,6 +185,7 @@ export type Database = {
           image_url: string
           product_id: string
         }
+        ComputedFields: never
         Insert: {
           alt_text?: string
           created_at?: string
@@ -209,7 +216,7 @@ export type Database = {
       }
       products: {
         Row: {
-          body_json: Json
+          body_json: NonNullable<Json>
           catalogue_visible: boolean
           category_id: string
           created_at: string
@@ -219,17 +226,18 @@ export type Database = {
           is_published: boolean
           missing: string | null
           name: string
-          sections_json: Json
+          sections_json: NonNullable<Json>
           slug: string
           source_slug: string
-          specs_json: Json
+          specs_json: NonNullable<Json>
           subcategory: string
           summary: string
           thumbnail_url: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          body_json?: Json
+          body_json?: NonNullable<Json>
           catalogue_visible?: boolean
           category_id: string
           created_at?: string
@@ -239,17 +247,17 @@ export type Database = {
           is_published?: boolean
           missing?: string | null
           name: string
-          sections_json?: Json
+          sections_json?: NonNullable<Json>
           slug: string
           source_slug?: string
-          specs_json?: Json
+          specs_json?: NonNullable<Json>
           subcategory?: string
           summary?: string
           thumbnail_url?: string
           updated_at?: string
         }
         Update: {
-          body_json?: Json
+          body_json?: NonNullable<Json>
           catalogue_visible?: boolean
           category_id?: string
           created_at?: string
@@ -259,10 +267,10 @@ export type Database = {
           is_published?: boolean
           missing?: string | null
           name?: string
-          sections_json?: Json
+          sections_json?: NonNullable<Json>
           slug?: string
           source_slug?: string
-          specs_json?: Json
+          specs_json?: NonNullable<Json>
           subcategory?: string
           summary?: string
           thumbnail_url?: string
