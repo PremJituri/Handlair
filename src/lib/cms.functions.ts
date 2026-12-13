@@ -1,7 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireAdmin } from "./cms-auth.server";
-import { categorySchema, productSchema, idSchema, MAX_UPLOAD_BYTES } from "./cms-schema";
+import {
+  categorySchema,
+  productSchema,
+  idSchema,
+  imageNameSchema,
+  MAX_UPLOAD_BYTES,
+} from "./cms-schema";
 import { cleanAdminImage } from "./cms-image.server";
 import { readHeroSlides } from "./hero-slides.server";
 import { assertCanDeleteHeroSlide, heroAltSchema } from "./hero-slides";
@@ -154,6 +160,21 @@ export const deleteImage = createServerFn({ method: "POST" })
       .eq("thumbnail_url", image.data.image_url);
     if (image.data.filename) await db.storage.from("product-images").remove([image.data.filename]);
     return { ok: true };
+  });
+
+export const updateImageName = createServerFn({ method: "POST" })
+  .inputValidator(imageNameSchema)
+  .handler(async ({ data }) => {
+    await requireAdmin();
+    const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
+    const result = await db
+      .from("product_images")
+      .update({ alt_text: data.alt_text })
+      .eq("id", data.id)
+      .select()
+      .single();
+    if (result.error || !result.data) throw new Error("Unable to save photo name.");
+    return result.data;
   });
 
 export const getHeroSlides = createServerFn({ method: "GET" }).handler(() => readHeroSlides());

@@ -27,6 +27,7 @@ export function ProductGallery({ name, images }: { name: string; images: Product
   const [open, setOpen] = useState(false);
   const touchStart = useRef<number | null>(null);
   const photo = images[index];
+  const photoName = photo?.name || name;
   const move = (step: number) =>
     setIndex((current) => (current + step + images.length) % images.length);
   const keys = (event: React.KeyboardEvent) => {
@@ -58,7 +59,8 @@ export function ProductGallery({ name, images }: { name: string; images: Product
           key={image.src}
           variant="ghost"
           onClick={() => setIndex(i)}
-          aria-label={`Show ${name} image ${i + 1}`}
+          aria-label={`Show ${image.name || name}`}
+          title={`Show ${image.name || name}`}
           aria-pressed={i === index}
           className={cn(
             "h-16 w-20 shrink-0 overflow-hidden rounded-md border-2 bg-background p-1",
@@ -123,7 +125,13 @@ export function ProductGallery({ name, images }: { name: string; images: Product
         </Button>
       </div>
       <div className="mt-3 flex justify-between gap-3 text-base text-muted-foreground">
-        <span>{photo.name}</span>
+        <span
+          className="min-w-0 truncate font-medium text-foreground"
+          aria-live="polite"
+          title={photoName}
+        >
+          {photoName}
+        </span>
         <span className="shrink-0" aria-live="polite">
           Image {index + 1} of {images.length}
         </span>
@@ -139,7 +147,7 @@ export function ProductGallery({ name, images }: { name: string; images: Product
         >
           <DialogTitle className="pr-8 text-xl leading-snug">{name}</DialogTitle>
           <DialogDescription className="text-base">
-            {photo.name} — Image {index + 1} of {images.length}
+            {photoName} — Image {index + 1} of {images.length}
           </DialogDescription>
           <div
             className="relative h-[50dvh] min-h-40 sm:h-[60dvh]"

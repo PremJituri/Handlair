@@ -1,6 +1,5 @@
-# Navigation performance
+# Product photo names
 
-- [x] Enable intent preloading and five-minute public catalogue/product queries.
-- [x] Start admin data reads alongside session verification and share cached tab data.
-- [x] Invalidate affected public and admin queries after every content mutation.
-- [x] Verify caching, navigation, and existing tests without changing live content.
+- [x] Add independent inline photo-name editing to the existing admin product editor.
+- [x] Reuse photo alt text for public gallery captions and accessible thumbnail names.
+- [x] Verify saving, cache refresh, public gallery behavior, and regression checks.

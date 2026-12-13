@@ -30,3 +30,4 @@
 - Let TanStack Query own catalogue and product freshness with router preload stale time zero; invalidate both active and preloaded entries after CMS mutations so route caches cannot mask edits.
 - Start protected admin query prefetch alongside the route guard, share tab queries, and memoize account verification only per Request; client route identity never authorizes server operations.
 - Render homepage range images directly from featured query data; keep static defaults in the server fallback so CMS primary photos are never overridden by presentation code.
+- Reuse `product_images.alt_text` for editable photo display names; save names independently of the product form and refresh admin/public catalogue queries after each rename.

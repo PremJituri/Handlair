@@ -20,6 +20,10 @@ export function slugify(value: string) {
     .replace(/-+$/, "");
 }
 export const idSchema = z.string().uuid();
+export const imageNameSchema = z.object({
+  id: idSchema,
+  alt_text: z.string().trim().max(180),
+});
 export const categorySchema = z.object({
   id: idSchema.optional(),
   name: z.string().trim().min(1).max(150),

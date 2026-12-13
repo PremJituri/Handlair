@@ -1,8 +1,9 @@
 import { featuredFirst } from "@/lib/product-images";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { invalidateContent } from "@/lib/invalidate-content";
 import { useState, useEffect, useRef } from "react";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import {
   Save,
   Plus,
@@ -15,13 +16,95 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { getAdminData, saveProduct, uploadImage, deleteImage } from "@/lib/cms.functions";
+import {
+  getAdminData,
+  saveProduct,
+  uploadImage,
+  deleteImage,
+  updateImageName,
+} from "@/lib/cms.functions";
 import { productSchema, type ProductInput } from "@/lib/cms-schema";
 import { optimizeImage } from "@/lib/optimize-image";
 import { ConfirmDelete } from "./confirm-delete";
 type AdminData = Awaited<ReturnType<typeof getAdminData>>;
 const area =
   "min-h-28 w-full rounded-lg border border-input bg-background px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-ring";
+
+function PhotoNameInput({
+  image,
+  onError,
+}: {
+  image: AdminData["images"][number];
+  onError: (message: string) => void;
+}) {
+  const router = useRouter();
+  const queries = useQueryClient();
+  const rename = useServerFn(updateImageName);
+  const [draft, setDraft] = useState(image.alt_text);
+  const [savedName, setSavedName] = useState(image.alt_text);
+  const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
+  const saving = useRef(false);
+  const mutation = useMutation({
+    mutationFn: (alt_text: string) => rename({ data: { id: image.id, alt_text } }),
+  });
+
+  async function save() {
+    const alt_text = draft.trim();
+    if (alt_text === savedName) {
+      setDraft(alt_text);
+      return;
+    }
+    if (saving.current) return;
+    saving.current = true;
+    setStatus("saving");
+    onError("");
+    try {
+      const updated = await mutation.mutateAsync(alt_text);
+      setSavedName(updated.alt_text);
+      setDraft(updated.alt_text);
+      await invalidateContent(queries, "catalogue");
+      await router.invalidate();
+      setStatus("saved");
+    } catch (e) {
+      setStatus("idle");
+      onError(e instanceof Error ? e.message : "Unable to save photo name.");
+    } finally {
+      saving.current = false;
+    }
+  }
+
+  const inputId = `photo-name-${image.id}`;
+  return (
+    <div className="border-t border-border p-2">
+      <div className="flex items-center justify-between gap-2 text-sm">
+        <label htmlFor={inputId}>Photo name</label>
+        <span className="text-muted-foreground" role="status" aria-live="polite">
+          {status === "saving" ? "Saving…" : status === "saved" ? "Saved" : ""}
+        </span>
+      </div>
+      <Input
+        id={inputId}
+        className="mt-2"
+        value={draft}
+        placeholder="e.g. Belt-driven blower, side view"
+        maxLength={180}
+        disabled={status === "saving"}
+        onChange={(e) => {
+          setDraft(e.target.value);
+          setStatus("idle");
+        }}
+        onBlur={() => void save()}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            void save();
+          }
+        }}
+      />
+    </div>
+  );
+}
+
 export function ProductEditor({ data, id }: { data: AdminData; id?: string }) {
   const product = data.products.find((p) => p.id === id);
   const navigate = useNavigate();
@@ -502,35 +585,36 @@ export function ProductEditor({ data, id }: { data: AdminData; id?: string }) {
               value.thumbnail_url,
               (image) => image.image_url,
             ).map((image) => (
-                <div key={image.id} className="overflow-hidden rounded-md border border-border">
-                  <img
-                    src={image.image_url}
-                    alt={image.alt_text}
-                    className="aspect-[4/3] w-full object-contain p-3"
-                  />
-                  <div className="flex items-center justify-between border-t border-border p-2">
-                    <Button
-                      variant={value.thumbnail_url === image.image_url ? "default" : "ghost"}
-                      type="button"
-                      size="sm"
-                      title="Set primary thumbnail"
-                      onClick={() => update("thumbnail_url", image.image_url)}
-                    >
-                      <ImageIcon />{" "}
-                      {value.thumbnail_url === image.image_url ? "Primary" : "Set primary"}
-                    </Button>
-                    <Button
-                      size="icon"
-                      type="button"
-                      variant="ghost"
-                      aria-label={`Delete photo ${image.alt_text}`}
-                      onClick={() => setRemove(image)}
-                    >
-                      <Trash2 />
-                    </Button>
-                  </div>
+              <div key={image.id} className="overflow-hidden rounded-md border border-border">
+                <img
+                  src={image.image_url}
+                  alt={image.alt_text}
+                  className="aspect-[4/3] w-full object-contain p-3"
+                />
+                <PhotoNameInput image={image} onError={setError} />
+                <div className="flex items-center justify-between border-t border-border p-2">
+                  <Button
+                    variant={value.thumbnail_url === image.image_url ? "default" : "ghost"}
+                    type="button"
+                    size="sm"
+                    title="Set primary thumbnail"
+                    onClick={() => update("thumbnail_url", image.image_url)}
+                  >
+                    <ImageIcon />{" "}
+                    {value.thumbnail_url === image.image_url ? "Primary" : "Set primary"}
+                  </Button>
+                  <Button
+                    size="icon"
+                    type="button"
+                    variant="ghost"
+                    aria-label={`Delete photo ${image.alt_text}`}
+                    onClick={() => setRemove(image)}
+                  >
+                    <Trash2 />
+                  </Button>
                 </div>
-              ))}
+              </div>
+            ))}
             {previews.map((src) => (
               <img
                 key={src}
