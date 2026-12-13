@@ -29,3 +29,4 @@
 - Substitute optimized immutable static photos through the image-rendition lookup without changing CMS rows or original assets; unknown uploaded URLs pass through so admin edits and prior deployments remain intact.
 - Let TanStack Query own catalogue and product freshness with router preload stale time zero; invalidate both active and preloaded entries after CMS mutations so route caches cannot mask edits.
 - Start protected admin query prefetch alongside the route guard, share tab queries, and memoize account verification only per Request; client route identity never authorizes server operations.
+- Render homepage range images directly from featured query data; keep static defaults in the server fallback so CMS primary photos are never overridden by presentation code.

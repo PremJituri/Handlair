@@ -1,17 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import airCoolingUnit from "@/assets/optimized/product-air-cooling-unit.webp.asset.json";
-import bagFilterDustCollectors from "@/assets/optimized/product-bag-filter-dust-collectors.webp.asset.json";
-import cycloneDustCollectors from "@/assets/optimized/product-cyclone-dust-collectors.webp.asset.json";
-import wetScrubbers from "@/assets/optimized/product-wet-scrubbers.webp.asset.json";
-
-// Home-page range cards use the dedicated product photography supplied by the owner.
-const rangeImages: Record<string, string> = {
-  "air-cooling-units": airCoolingUnit.url,
-  "bag-filter-dust-collectors": bagFilterDustCollectors.url,
-  "cyclone-dust-collectors": cycloneDustCollectors.url,
-  "wet-scrubbers": wetScrubbers.url,
-};
 
 export type GridProduct = { slug: string; name: string; summary: string; image: string };
 
@@ -26,13 +14,19 @@ export function ProductGrid({ products }: { products: GridProduct[] }) {
           className="glass-surface group p-5 transition-shadow hover:shadow-lg md:p-7"
         >
           <div className="mb-6 aspect-[4/3] overflow-hidden">
-            {(rangeImages[product.slug] ?? product.image) && (
+            {product.image ? (
               <img
-                src={rangeImages[product.slug] ?? product.image}
+                src={product.image}
                 alt={product.name}
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+              />
+            ) : (
+              <div
+                className="h-full w-full bg-muted/40"
+                role="img"
+                aria-label={`${product.name}: no photo available`}
               />
             )}
           </div>

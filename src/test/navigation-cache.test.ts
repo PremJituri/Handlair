@@ -54,6 +54,22 @@ describe("Navigation caches", () => {
     expect(getPublicCatalogue).toHaveBeenCalledTimes(1);
     client.clear();
   });
+  it("refreshes the featured primary photo immediately after a product save", async () => {
+    const client = new QueryClient();
+    let primary = "/api/public/product-photo/original.jpg";
+    const query = {
+      queryKey: ["featured-products"],
+      queryFn: async () => [{ slug: "air-cooling-units", image: primary }],
+      staleTime: 300_000,
+    };
+    await client.prefetchQuery(query);
+    primary = "/api/public/product-photo/new-primary.jpg";
+    await invalidateContent(client, "catalogue");
+    expect(await client.ensureQueryData(query)).toEqual([
+      { slug: "air-cooling-units", image: "/api/public/product-photo/new-primary.jpg" },
+    ]);
+    client.clear();
+  });
   it("deduplicates verification within one request but revalidates separate requests", async () => {
     const verify = vi.fn(async () => ({ id: "admin" }));
     const cached = requestVerification(verify);
