@@ -117,16 +117,19 @@ function AboutPage() {
         </div>
         <ul className="grid auto-rows-fr grid-cols-2 gap-3 lg:grid-cols-5 lg:gap-4">
           {capabilities.map((item, i) => (
-            <li
-              key={item}
-              className="flex h-full min-w-0 flex-col items-start justify-center gap-2 border border-border/60 px-3 py-4 sm:flex-row sm:items-center sm:justify-start sm:gap-3 sm:px-5"
-            >
-              <span className="shrink-0 text-xs font-bold text-primary-text">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="min-w-0 break-words font-display text-sm font-bold uppercase leading-snug sm:text-base">
-                {item}
-              </h3>
+            <li key={item} className="h-full min-w-0">
+              <Link
+                to="/products"
+                aria-label={`View products for ${item}`}
+                className="flex h-full w-full min-w-0 flex-col items-start justify-center gap-2 border border-border/60 px-3 py-4 text-inherit no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:flex-row sm:items-center sm:justify-start sm:gap-3 sm:px-5"
+              >
+                <span className="shrink-0 text-xs font-bold text-primary-text">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="min-w-0 break-words font-display text-sm font-bold uppercase leading-snug sm:text-base">
+                  {item}
+                </h3>
+              </Link>
             </li>
           ))}
         </ul>
