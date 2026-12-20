@@ -32,3 +32,4 @@
 - Render homepage range images directly from featured query data; keep static defaults in the server fallback so CMS primary photos are never overridden by presentation code.
 - Reuse `product_images.alt_text` for editable photo display names; save names independently of the product form and refresh admin/public catalogue queries after each rename.
 - Key attempt limits only by the edge-stamped visitor address (never forwarding headers or submitted usernames) and keep public-form limits in their own table; serve CMS photos with revalidate-always caching so withdrawal takes effect at once.
+- Send enquiry notifications from a dedicated server-only module after the row is saved, as a best-effort step that can never change the form result; keep recipients and the daily cap server-side so the browser cannot influence either.

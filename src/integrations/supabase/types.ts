@@ -123,6 +123,22 @@ export type Database = {
         }
         Relationships: []
       }
+      enquiry_email_daily_counts: {
+        Row: {
+          day: string
+          sent: number
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          sent?: number
+        }
+        Update: {
+          day?: string
+          sent?: number
+        }
+        Relationships: []
+      }
       enquiry_rate_limits: {
         Row: {
           attempts: number
@@ -328,6 +344,10 @@ export type Database = {
       }
       check_admin_login_limit: { Args: { login_key: string }; Returns: boolean }
       check_enquiry_limit: { Args: { limit_key: string }; Returns: boolean }
+      claim_enquiry_email_slot: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       remove_hero_slide: { Args: { slide_id: string }; Returns: string }
       reorder_hero_slides: {
         Args: { ordered_ids: string[] }

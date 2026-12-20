@@ -20,17 +20,28 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       limit_key: key,
     });
     if (limitError || !allowed) return { ok: false as const, reason: "rate_limited" as const };
-    const { error } = await db.from("enquiries").insert({
-      first_name: data.firstName,
-      last_name: data.lastName,
-      company: data.company,
-      email: data.email,
-      mobile: data.mobile,
-      city: data.city,
-      country: data.country,
-      message: data.message,
-    });
-    if (error) return { ok: false as const, reason: "failed" as const };
+    const { data: saved, error } = await db
+      .from("enquiries")
+      .insert({
+        first_name: data.firstName,
+        last_name: data.lastName,
+        company: data.company,
+        email: data.email,
+        mobile: data.mobile,
+        city: data.city,
+        country: data.country,
+        message: data.message,
+      })
+      .select()
+      .single();
+    if (error || !saved) return { ok: false as const, reason: "failed" as const };
+    // The enquiry is saved; the team email is best-effort and never changes the result.
+    try {
+      const { sendEnquiryNotification } = await import("./enquiry-email.server");
+      await sendEnquiryNotification(db, saved);
+    } catch (emailError) {
+      console.error("[enquiry-email] not sent:", emailError);
+    }
     return { ok: true as const };
   });
 

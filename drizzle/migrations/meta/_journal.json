@@ -64,6 +64,13 @@
       "when": 1797755139738,
       "tag": "0008_separate_enquiry_rate_limit",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797761058231,
+      "tag": "0009_enquiry_email_daily_cap",
+      "breakpoints": true
     }
   ]
 }
