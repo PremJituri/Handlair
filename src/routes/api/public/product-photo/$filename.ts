@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { isFreshPhoto, publicPhotoHeaders } from "@/lib/photo-cache";
 export const Route = createFileRoute("/api/public/product-photo/$filename")({
   server: {
     handlers: {
-      GET: async ({ params }) => {
+      GET: async ({ params, request }) => {
         if (!/^[a-f0-9-]{36}\.jpg$/.test(params.filename))
           return new Response("Not found", { status: 404 });
         const url = process.env["SUPABASE_URL"];
@@ -29,6 +30,11 @@ export const Route = createFileRoute("/api/public/product-photo/$filename")({
           .limit(1);
         let data: Blob | null = null;
         if (rows?.length) {
+          if (isFreshPhoto(request, params.filename))
+            return new Response(null, {
+              status: 304,
+              headers: publicPhotoHeaders(params.filename),
+            });
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           data = (await supabaseAdmin.storage.from("product-images").download(params.filename))
             .data;
@@ -55,12 +61,7 @@ export const Route = createFileRoute("/api/public/product-photo/$filename")({
           return new Response("Not found", { status: 404 });
         }
         return new Response(data, {
-          headers: {
-            "Content-Type": "image/jpeg",
-            // Short public cache: unpublished or removed photos stop serving within 5 minutes.
-            "Cache-Control": "public, max-age=300, stale-while-revalidate=60",
-            "X-Content-Type-Options": "nosniff",
-          },
+          headers: { "Content-Type": "image/jpeg", ...publicPhotoHeaders(params.filename) },
         });
       },
     },

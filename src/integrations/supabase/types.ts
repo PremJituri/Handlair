@@ -123,6 +123,25 @@ export type Database = {
         }
         Relationships: []
       }
+      enquiry_rate_limits: {
+        Row: {
+          attempts: number
+          key: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          key: string
+          window_start?: string
+        }
+        Update: {
+          attempts?: number
+          key?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
       featured_products: {
         Row: {
           product_id: string
@@ -308,6 +327,7 @@ export type Database = {
         }
       }
       check_admin_login_limit: { Args: { login_key: string }; Returns: boolean }
+      check_enquiry_limit: { Args: { limit_key: string }; Returns: boolean }
       remove_hero_slide: { Args: { slide_id: string }; Returns: string }
       reorder_hero_slides: {
         Args: { ordered_ids: string[] }

@@ -57,6 +57,13 @@
       "when": 1793279536017,
       "tag": "0007_featured_products",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797755139738,
+      "tag": "0008_separate_enquiry_rate_limit",
+      "breakpoints": true
     }
   ]
 }

@@ -31,3 +31,4 @@
 - Start protected admin query prefetch alongside the route guard, share tab queries, and memoize account verification only per Request; client route identity never authorizes server operations.
 - Render homepage range images directly from featured query data; keep static defaults in the server fallback so CMS primary photos are never overridden by presentation code.
 - Reuse `product_images.alt_text` for editable photo display names; save names independently of the product form and refresh admin/public catalogue queries after each rename.
+- Key attempt limits only by the edge-stamped visitor address (never forwarding headers or submitted usernames) and keep public-form limits in their own table; serve CMS photos with revalidate-always caching so withdrawal takes effect at once.

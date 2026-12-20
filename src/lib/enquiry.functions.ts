@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { enquirySchema } from "./enquiry-schema";
 import { requireAdmin } from "./cms-auth.server";
+import { trustedClientIp } from "./client-ip";
 
 export const submitEnquiry = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => enquirySchema.parse(input))
@@ -9,16 +10,14 @@ export const submitEnquiry = createServerFn({ method: "POST" })
     // Hidden "website" field is a bot trap; quietly accept without storing.
     if (data.website) return { ok: true as const };
     const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
-    // Reuse the shared 15-minute attempt limiter (10 per window) keyed by visitor IP.
+    // Enquiries have their own 15-minute limiter (10 per window), separate from
+    // admin sign-in, keyed only by the address the hosting edge stamps.
     const { getRequestHeader } = await import("@tanstack/react-start/server");
     const { createHash } = await import("node:crypto");
-    const ip =
-      getRequestHeader("cf-connecting-ip") ??
-      getRequestHeader("x-forwarded-for")?.split(",")[0]?.trim() ??
-      "unknown";
+    const ip = trustedClientIp(getRequestHeader("cf-connecting-ip"));
     const key = createHash("sha256").update(`enquiry:${ip}`).digest("hex");
-    const { data: allowed, error: limitError } = await db.rpc("check_admin_login_limit", {
-      login_key: key,
+    const { data: allowed, error: limitError } = await db.rpc("check_enquiry_limit", {
+      limit_key: key,
     });
     if (limitError || !allowed) return { ok: false as const, reason: "rate_limited" as const };
     const { error } = await db.from("enquiries").insert({

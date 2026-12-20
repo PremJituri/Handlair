@@ -8,6 +8,7 @@ import { compare, hash } from "bcryptjs";
 import { createHash } from "node:crypto";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { adminSessionCookie } from "./admin-session-cookie";
+import { trustedClientIp } from "./client-ip";
 import { requestVerification } from "./request-verification";
 
 type AdminSession = { adminId?: string; username?: string };
@@ -38,9 +39,10 @@ export async function requireAdmin() {
   return verifyAdminRequest(getRequest());
 }
 export async function signInAdmin(username: string, password: string) {
-  const ip =
-    getRequestHeader("cf-connecting-ip") ?? getRequestHeader("x-forwarded-for") ?? "unknown";
-  const key = createHash("sha256").update(`${ip}:${username.toLowerCase()}`).digest("hex");
+  // One bucket per visitor address: neither a new username nor a forwarding
+  // header supplied by the visitor can start a fresh allowance.
+  const ip = trustedClientIp(getRequestHeader("cf-connecting-ip"));
+  const key = createHash("sha256").update(`login:${ip}`).digest("hex");
   const { data: allowed, error: limitError } = await supabaseAdmin.rpc("check_admin_login_limit", {
     login_key: key,
   });
