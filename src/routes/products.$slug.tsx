@@ -113,9 +113,9 @@ function ProductPage() {
       <section className="mx-auto grid site-container gap-10 px-5 py-16 lg:grid-cols-2 lg:px-8">
         <div>
           <h2 className="type-h3">Product overview</h2>
-          <p className="mt-5 type-body">
+          <p className="mt-5 whitespace-pre-wrap break-words type-body">
             {product.detail
-              ? emphasize(product.detail)
+              ? emphasize(product.detail.trim())
               : "A product-specific description is not yet available."}
           </p>
           {product.missing && (
