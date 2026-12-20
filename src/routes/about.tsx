@@ -46,23 +46,23 @@ const applications = [
 const commitments = [
   {
     icon: BadgeCheck,
-    title: "Dependable performance",
-    copy: "Equipment selected and built for continuous industrial service.",
+    title: "Engineered for Reliability",
+    copy: "Designed and built to deliver consistent performance in demanding industrial environments.",
   },
   {
     icon: Tag,
-    title: "Competitive pricing",
-    copy: "Practical solutions priced around the requirement in front of them.",
+    title: "Cost Effective Solutions",
+    copy: "Delivering efficient, application specific solutions at competitive prices without compromising quality.",
   },
   {
     icon: Truck,
-    title: "Timely delivery",
-    copy: "Schedules kept so installation and commissioning can move ahead.",
+    title: "On-Time Delivery",
+    copy: "Committed to meeting project timelines and ensuring smooth installation and commissioning.",
   },
   {
     icon: LifeBuoy,
-    title: "Responsive after-sales support",
-    copy: "Help that stays available once equipment is in service.",
+    title: "Responsive After-Sales Support",
+    copy: "Providing reliable technical assistance and service throughout the equipment's operational life.",
   },
 ];
 

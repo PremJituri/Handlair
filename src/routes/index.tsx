@@ -39,7 +39,8 @@ function Index() {
           <div className="home-hero-copy animate-rise">
             <p className="eyebrow">Air handling & pollution control</p>
             <h1 className="home-hero-title mt-6 font-display font-bold text-4xl uppercase leading-[1.02] sm:text-6xl">
-              Engineering air for <span className="text-primary-text">industry.</span>
+              <span className="block">Redefining the way</span>{" "}
+              <span className="block text-primary-text">industries breathe.</span>
             </h1>
             <p className="mt-8 max-w-2xl type-lead">
               <strong className="text-foreground">HANDLAIR</strong> is a leading manufacturer of
