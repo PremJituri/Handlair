@@ -9,12 +9,12 @@ type MagneticProps = {
   /** "global" reacts within `range` of the element, "parent" reacts inside the parent element. */
   actionArea?: "parent" | "global";
   range?: number;
+  maxOffset?: number;
   springOptions?: SpringOptions;
   className?: string;
 };
 
-const defaultSpring: SpringOptions = { stiffness: 150, damping: 15, mass: 0.1 };
-const labelSpring: SpringOptions = { bounce: 0.1 };
+const defaultSpring: SpringOptions = { stiffness: 120, damping: 20, mass: 0.2 };
 
 function isWithin(clientX: number, clientY: number, rect: DOMRect) {
   return (
@@ -24,10 +24,11 @@ function isWithin(clientX: number, clientY: number, rect: DOMRect) {
 
 export function Magnetic({
   children,
-  intensity = 0.15,
+  intensity = 0.08,
   rotation = false,
   actionArea = "parent",
-  range = 100,
+  range = 120,
+  maxOffset = 6,
   springOptions = defaultSpring,
   className = "inline-block",
 }: MagneticProps) {
@@ -62,8 +63,8 @@ export function Magnetic({
               node.parentElement?.getBoundingClientRect() ?? rect,
             );
       if (active) {
-        x.set(dx * intensity);
-        y.set(dy * intensity);
+        x.set(Math.max(-maxOffset, Math.min(maxOffset, dx * intensity)));
+        y.set(Math.max(-maxOffset, Math.min(maxOffset, dy * intensity)));
       } else {
         reset();
       }
@@ -78,7 +79,7 @@ export function Magnetic({
       document.removeEventListener("pointerleave", reset);
       reset();
     };
-  }, [intensity, actionArea, range, x, y]);
+  }, [intensity, actionArea, range, maxOffset, x, y]);
 
   return (
     <motion.div
@@ -101,10 +102,11 @@ export function MagneticLabel({
 }) {
   return (
     <Magnetic
-      intensity={0.1}
-      springOptions={labelSpring}
+      intensity={0.04}
+      springOptions={defaultSpring}
       actionArea="global"
-      range={200}
+      range={120}
+      maxOffset={3}
       className={className}
     >
       {children}

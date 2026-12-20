@@ -37,6 +37,18 @@ export const submitEnquiry = createServerFn({ method: "POST" })
 
 export const ENQUIRIES_PAGE_SIZE = 50;
 
+export const deleteEnquiries = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) =>
+    z.object({ ids: z.array(z.string().uuid()).min(1).max(50) }).parse(input),
+  )
+  .handler(async ({ data: { ids } }) => {
+    await requireAdmin();
+    const { supabaseAdmin: db } = await import("@/integrations/supabase/client.server");
+    const { count, error } = await db.from("enquiries").delete({ count: "exact" }).in("id", ids);
+    if (error) throw new Error("Unable to delete enquiries.");
+    return { deleted: count ?? 0 };
+  });
+
 export const getEnquiries = createServerFn({ method: "GET" })
   .inputValidator((input: unknown) =>
     z.object({ page: z.number().int().min(1).max(100000).default(1) }).parse(input ?? {}),

@@ -40,7 +40,7 @@ const applications = [
   "Cement",
   "Paint shops",
   "Pneumatic conveying systems",
-  "Generator ventilation",
+  "Genset ventilation",
 ];
 
 const commitments = [

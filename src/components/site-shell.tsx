@@ -21,7 +21,7 @@ const headerNav = [
   ["Contact", "/contact"],
 ] as const;
 
-const springOptions = { bounce: 0.1 };
+const springOptions = { stiffness: 120, damping: 20, mass: 0.2 };
 
 export function Logo({ tagline = "Air systems engineering" }: { tagline?: string }) {
   return (
@@ -61,7 +61,7 @@ export function Header() {
           ))}
         </nav>
         <div className="hidden lg:block">
-          <Magnetic intensity={0.2} springOptions={springOptions} actionArea="global" range={200}>
+          <Magnetic intensity={0.08} springOptions={springOptions} actionArea="global" range={120}>
             <Button asChild size="lg" className="rounded-lg">
               <Link to="/enquiry">
                 <MagneticLabel>
@@ -101,10 +101,10 @@ export function Header() {
               </Link>
             ))}
             <Magnetic
-              intensity={0.2}
+              intensity={0.08}
               springOptions={springOptions}
               actionArea="global"
-              range={200}
+              range={120}
               className="w-full"
             >
               <Button asChild size="lg" className="mt-4 w-full rounded-lg">
@@ -222,7 +222,7 @@ export function CtaBand() {
           <p className="eyebrow">Start a conversation</p>
           <h2 className="mt-5 max-w-3xl type-h2">Looking for a reliable air handling solution?</h2>
         </div>
-        <Magnetic intensity={0.2} springOptions={springOptions} actionArea="global" range={200}>
+        <Magnetic intensity={0.08} springOptions={springOptions} actionArea="global" range={120}>
           <Button asChild size="xl" className="rounded-lg">
             <Link to="/enquiry">
               <MagneticLabel>

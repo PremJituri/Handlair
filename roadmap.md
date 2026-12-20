@@ -1,5 +1,7 @@
-# Product photo names
+# Targeted Handlair updates
 
-- [x] Add independent inline photo-name editing to the existing admin product editor.
-- [x] Reuse photo alt text for public gallery captions and accessible thumbnail names.
-- [x] Verify saving, cache refresh, public gallery behavior, and regression checks.
+- [x] Update contact numbers and About wording.
+- [x] Reduce magnetic movement without changing buttons.
+- [x] Add confirmed single/bulk enquiry deletion.
+- [x] Add sideways-scroll hints to range tables.
+- [x] Run affected tests, existing suite, and screen checks.

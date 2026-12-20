@@ -9,7 +9,7 @@ import { CheckCircle2 } from "lucide-react";
 
 type FormData = EnquiryInput;
 
-const springOptions = { bounce: 0.1 };
+const springOptions = { stiffness: 120, damping: 20, mass: 0.2 };
 
 export function EnquiryForm({ compact = false }: { compact?: boolean }) {
   const [sent, setSent] = useState(false);
@@ -98,7 +98,7 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
         </p>
       )}
       <div className="sm:col-span-2">
-        <Magnetic intensity={0.2} springOptions={springOptions} actionArea="global" range={200}>
+        <Magnetic intensity={0.08} springOptions={springOptions} actionArea="global" range={120}>
           <Button type="submit" size="xl" disabled={isSubmitting} className="rounded-lg">
             <MagneticLabel>{isSubmitting ? "Sending…" : "Submit enquiry"}</MagneticLabel>
           </Button>

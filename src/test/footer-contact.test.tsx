@@ -13,12 +13,13 @@ describe("Footer contact details", () => {
     ]);
   });
 
-  it("lists the three mobile numbers as tel links and no landline", () => {
+  it("lists the four mobile numbers as tel links and no landline", () => {
     expect(contact).not.toHaveProperty("phone");
     expect(contact).not.toHaveProperty("phoneHref");
     expect(contact.mobiles).toEqual([
       { label: "+91 9811164523", href: "tel:+919811164523" },
       { label: "+91 9910494523", href: "tel:+919910494523" },
+      { label: "+91 7892410639", href: "tel:+917892410639" },
       { label: "+91 7042898441", href: "tel:+917042898441" },
     ]);
   });
