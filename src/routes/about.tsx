@@ -21,16 +21,16 @@ export const Route = createFileRoute("/about")({
 });
 
 const capabilities = [
-  "Centrifugal blowers",
-  "Axial flow fans",
-  "Industrial man coolers",
-  "Roof extractors",
-  "Air cooling units",
-  "Fresh air units",
-  "Cyclone dust collectors",
-  "Bag filters",
-  "Wet scrubbers",
-  "Air filtration equipment",
+  { name: "Centrifugal blowers", slug: "centrifugal-blowers" },
+  { name: "Axial flow fans", slug: "axial-flow-fans" },
+  { name: "Industrial man coolers", slug: "industrial-mancoolers" },
+  { name: "Roof extractors", slug: "roof-extractors" },
+  { name: "Air cooling units", slug: "air-cooling-units" },
+  { name: "Fresh air units", slug: "air-cooling-units" },
+  { name: "Cyclone dust collectors", slug: "cyclone-dust-collectors" },
+  { name: "Bag filters", slug: "bag-filter-dust-collectors" },
+  { name: "Wet scrubbers", slug: "spray-scrubbers" },
+  { name: "Air filtration equipment", slug: "filters" },
 ];
 
 const applications = [
@@ -116,11 +116,12 @@ function AboutPage() {
           </p>
         </div>
         <ul className="grid auto-rows-fr grid-cols-2 gap-3 lg:grid-cols-5 lg:gap-4">
-          {capabilities.map((item, i) => (
+          {capabilities.map(({ name: item, slug }, i) => (
             <li key={item} className="h-full min-w-0">
               <Link
-                to="/products"
-                aria-label={`View products for ${item}`}
+                to="/products/$slug"
+                params={{ slug }}
+                aria-label={`View ${item} product page`}
                 className="flex h-full w-full min-w-0 flex-col items-start justify-center gap-2 border border-border/60 px-3 py-4 text-inherit no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:flex-row sm:items-center sm:justify-start sm:gap-3 sm:px-5"
               >
                 <span className="shrink-0 text-xs font-bold text-primary-text">
