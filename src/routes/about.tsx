@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageSeo, breadcrumbLd } from "@/lib/seo";
 import { BadgeCheck, Globe2, LifeBuoy, Tag, Truck } from "lucide-react";
 import { CtaBand, PageHero } from "@/components/site-shell";
@@ -146,14 +146,20 @@ function AboutPage() {
             {applications.map((item, i) => (
               <li
                 key={item}
-                className={`col-span-2 flex h-full min-w-0 items-center gap-3 border border-border/60 px-3 py-4 sm:px-5 ${i === 4 ? "lg:col-start-2" : i === 5 ? "lg:col-start-4" : i === 6 ? "col-start-2 lg:col-start-6" : ""}`}
+                className={`col-span-2 h-full min-w-0 ${i === 4 ? "lg:col-start-2" : i === 5 ? "lg:col-start-4" : i === 6 ? "col-start-2 lg:col-start-6" : ""}`}
               >
-                <span className="shrink-0 text-xs font-bold text-primary-text">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="min-w-0 break-words font-display text-base font-bold uppercase leading-snug">
-                  {item}
-                </h3>
+                <Link
+                  to="/products"
+                  aria-label={`View products for ${item}`}
+                  className="flex h-full w-full min-w-0 items-center gap-3 border border-border/60 px-3 py-4 text-inherit no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:px-5"
+                >
+                  <span className="shrink-0 text-xs font-bold text-primary-text">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="min-w-0 break-words font-display text-base font-bold uppercase leading-snug">
+                    {item}
+                  </h3>
+                </Link>
               </li>
             ))}
           </ul>
